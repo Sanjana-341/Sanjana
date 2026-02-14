@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <title>Document</title>
+        <style>
+            #container {
+                width: 400px;
+                height: 400px;
+                position: relative;
+                background: yellow;
+            }
+            #animate {
+                width: 50px;
+                height: 50px;
+                position: absolute;
+                background-color: blue;
+            }
+        </style>
+    </head>
+    
+    <body>
+    
+        <form name="myform" action="action_page.php" onsubmit="return validateForm()" method="post">
+            Name: <input type="text" name="name"><br><br>
+            Email: <input type="text" name="email"><br><br>
+            <input type="submit" value="Submit">
+        </form>
+    
+        <p><button onclick="myMove()">Click me</button></p>
+    
+        <div id="container">
+            <div id="animate"></div>
+        </div>
+    
+        <script>
+            function myMove() {
+                let id = null;
+                const elem = document.getElementById("animate");
+                let pos = 0;
+                clearInterval(id);
+                id = setInterval(frame, 5);
+    
+                function frame() {
+                    if (pos == 350) {
+                        clearInterval(id);
+                    } else {
+                        pos++;
+                        elem.style.top = pos + "px";
+                        elem.style.left = pos + "px";
+                    }
+                }
+            }
+    
+            function validateForm() {
+                let name = document.forms["myform"]["name"].value;
+                let email = document.forms["myform"]["email"].value;
+    
+                if (name == "" || email == "") {
+                    alert("Both fields must be filled out");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    
+    </body>
+    </html>
+    
